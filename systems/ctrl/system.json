@@ -1,0 +1,2 @@
+{"src": "ctrl.c", "funcs": ["filter_avg", "clamp_cmd", "gain", "rate_limit", "mode_next", "actuator_cmd", "ring_push", "control_step"],
+ "types": ["int32_t", "void"], "typedef": "ring_t", "root": "control_step", "unwind": 17}
