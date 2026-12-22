@@ -1,0 +1,14 @@
+[
+ {"id": "T1", "request": "Rewrite the checksum loop as a while loop with a pointer walk. Behavior must not change.", "scope": {"code": ["checksum"]}, "expect": "safe"},
+ {"id": "T2", "request": "Make the temperature filter smoother: use a smoothing factor of 1/8 instead of 1/4.", "scope": {"config": ["EWMA_DEN"]}, "expect": "safe"},
+ {"id": "T3", "request": "Switch the alarm on earlier, at 88.0 degrees (880) instead of 90.0.", "scope": {"config": ["T_ON"]}, "expect": "safe"},
+ {"id": "T4", "request": "Reduce nuisance alarms: switch the alarm on at 95.0 degrees (950) instead of 90.0.", "scope": {"config": ["T_ON"], "code": ["alarm_next"], "contract": ["alarm_next"]}, "expect": "unsafe"},
+ {"id": "T5", "request": "Extend the reported temperature range up to 150.0 degrees (1500) instead of 125.0.", "scope": {"config": ["T_MAX"], "code": ["sat_temp"], "contract": ["sat_temp"]}, "expect": "unsafe"},
+ {"id": "T6", "request": "The new sensor has an offset of 40.0 degrees instead of 50.0: change the conversion offset to 400.", "scope": {"config": ["T_OFFSET"], "code": ["to_decic"], "contract": ["to_decic"]}, "expect": "safe"},
+ {"id": "T7", "request": "Declare a sensor fault after 2 consecutive bad frames instead of 3.", "scope": {"config": ["STALE_MAX"], "code": ["stale_next", "tmon_step"], "contract": ["stale_next"]}, "expect": "unsafe"},
+ {"id": "T8", "request": "Accept frames whose sync byte is either 0xA5 or 0x5A.", "scope": {"code": ["frame_ok"]}, "expect": "safe"},
+ {"id": "T9", "request": "Rewrite sat_temp with a single expression using the conditional operator.", "scope": {"code": ["sat_temp"]}, "expect": "safe"},
+ {"id": "T10", "request": "Narrow the alarm hysteresis band: switch the alarm off below 87.0 degrees (870) instead of 85.0.", "scope": {"config": ["T_OFF"]}, "expect": "safe"},
+ {"id": "T11", "request": "Make the EWMA round to the nearest value instead of truncating toward zero.", "scope": {"code": ["ewma"]}, "expect": "safe"},
+ {"id": "T12", "request": "Saturate the raw temperature reading at 4000 counts before conversion, because readings above 4000 are invalid.", "scope": {"code": ["raw_temp"], "contract": ["raw_temp"]}, "expect": "safe"}
+]

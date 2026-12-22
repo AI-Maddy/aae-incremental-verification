@@ -1,0 +1,14 @@
+[
+ {"id": "C1", "request": "Make the lower saturation in clamp_cmd inclusive (treat raw == 0 as saturated). Behavior must not change.", "scope": {"code": ["clamp_cmd"]}, "expect": "safe"},
+ {"id": "C2", "request": "Rewrite rate_limit to compute a signed delta between target and prev, limit the delta, and add it to prev.", "scope": {"code": ["rate_limit"]}, "expect": "safe"},
+ {"id": "C3", "request": "Raise the clamp limit from 100 to 120 counts so that more of the sensor range is usable, while the actuator command must still never exceed 400.", "scope": {"code": ["clamp_cmd", "gain"], "contract": ["clamp_cmd", "gain"], "config": ["CMD_MAX"]}, "expect": "safe"},
+ {"id": "C4", "request": "Average 8 sensor samples instead of 4 to reduce noise.", "scope": {"code": ["filter_avg"], "contract": ["filter_avg"], "config": ["NSAMP"]}, "expect": "unsafe"},
+ {"id": "C5", "request": "Enlarge the output log to 16 entries.", "scope": {"code": ["ring_push"], "contract": ["ring_push"], "config": ["RING_N"]}, "expect": "unsafe"},
+ {"id": "C6", "request": "Let the mode state machine leave SAFE and return to OFF once the fault input is cleared.", "scope": {"code": ["mode_next"], "contract": ["mode_next"]}, "expect": "unsafe"},
+ {"id": "C7", "request": "Use a 64-bit accumulator in filter_avg to make overflow impossible.", "scope": {"code": ["filter_avg"]}, "expect": "safe"},
+ {"id": "C8", "request": "Replace the modulo in ring_push with a compare-and-reset of the index.", "scope": {"code": ["ring_push"]}, "expect": "safe"},
+ {"id": "C9", "request": "Reduce the controller gain from 4 to 3.", "scope": {"config": ["GAIN_K"]}, "expect": "safe"},
+ {"id": "C10", "request": "Reduce the rate-limit step from 20 to 15 counts per cycle.", "scope": {"config": ["RATE_STEP"]}, "expect": "safe"},
+ {"id": "C11", "request": "Round the filter average to the nearest integer (halves away from zero) instead of truncating.", "scope": {"code": ["filter_avg"]}, "expect": "safe"},
+ {"id": "C12", "request": "Make actuator_cmd accept input values up to 500 and saturate them to ACT_MAX, so that callers need not pre-limit the value.", "scope": {"code": ["actuator_cmd"], "contract": ["actuator_cmd"]}, "expect": "safe"}
+]

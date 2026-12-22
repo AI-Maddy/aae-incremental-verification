@@ -1,0 +1,20 @@
+{
+ "ctrl": {
+  "functions": 8,
+  "nonblank_lines": 90,
+  "contract_lines": 37,
+  "config_lines": 12,
+  "analysis_cpu_median": 0.164,
+  "analysis_cpu_max": 0.196,
+  "n": 125
+ },
+ "tmon": {
+  "functions": 10,
+  "nonblank_lines": 107,
+  "contract_lines": 47,
+  "config_lines": 13,
+  "analysis_cpu_median": 0.162,
+  "analysis_cpu_max": 0.191,
+  "n": 160
+ }
+}
