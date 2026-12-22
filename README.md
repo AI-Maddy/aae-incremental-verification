@@ -2,7 +2,7 @@
 
 Prototype, case studies and data for Atomic Agentic Engineering (AAE): contract-guided acceptance of untrusted (for example LLM-agent) code changes with dependency-aware reuse of verification evidence.
 
-The state used for the first version of the study is tagged `icst2027-submitted`. This README describes the current version.
+The state used for the first version of the study is kept on the branch `icst2027-submitted-v2`. This README describes the current version.
 
 ## Layout
 
